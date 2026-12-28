@@ -1,4 +1,4 @@
-const CACHE_NAME = "groovzy-site-v1";
+const CACHE_NAME = "groovzy-site-v2";
 const APP_FILES = [
   "./",
   "./index.html",

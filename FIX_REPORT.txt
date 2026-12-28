@@ -1,0 +1,32 @@
+GROOVZY TECH PROJECT — FIX SUMMARY
+
+What was wrong in the supplied project:
+1. package.json started the website with `serve -l 3000 .`. This hard-coded port 3000. Render Web Services provide a dynamic PORT, so a server fixed to 3000 may not be detected and deployment can fail or never become healthy.
+2. The project had no server.js, so there was no app server that could listen on Render's PORT.
+3. The zip included the entire .git folder. That is unnecessary in a handoff zip and can carry old repository/remote metadata. It has been excluded from this clean package.
+4. The site is plain HTML/CSS/JavaScript, not Next.js/React. It does not need `npm run build`; selecting the wrong Render service type or entering a Next.js build command can cause deployment configuration errors.
+5. The service-worker cache name was still v1. It has been bumped to v2 so browsers can replace the old offline cache after deployment.
+
+What was checked/fixed:
+- Added server.js using Node's built-in modules. It listens on process.env.PORT (fallback 3000) and 0.0.0.0.
+- Updated package.json so `npm start` starts server.js; removed the unnecessary `serve` dependency.
+- Regenerated package-lock.json.
+- Updated README with exact local and Render deployment steps.
+- Added render.yaml for a Render Static Site.
+- Updated service-worker cache version.
+- Verified `node --check` for script.js and server.js.
+- Ran `npm install`: 0 vulnerabilities.
+- Started the server and tested `/`, `/index.html`, `/styles.css`, `/script.js`, `/assets/gt-logo.png`, `/manifest.webmanifest`, and `/sw.js`: all returned HTTP 200. A missing URL correctly returned 404.
+
+Recommended Render deployment:
+Use Render > New + > Static Site.
+Connect the GitHub repository containing the project files at its root.
+Build Command: leave blank.
+Publish Directory: .
+Then click Create Static Site.
+
+Alternative:
+If you intentionally create a Render Web Service instead, use Runtime Node, Build Command `npm install`, Start Command `npm start`. The included server.js supports Render's dynamic PORT.
+
+Important:
+A live Render URL cannot be created from this chat because it requires access to your GitHub and Render accounts and your explicit deployment. After deployment succeeds, Render displays the generated onrender.com URL.

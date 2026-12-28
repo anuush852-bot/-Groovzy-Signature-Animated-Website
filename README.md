@@ -1,29 +1,54 @@
 # Groovzy Tech — Signature Animated Website
 
-A responsive, single-page corporate website for Groovzy Tech Private Limited.
+Responsive static corporate website built with HTML, CSS and vanilla JavaScript.
 
-## Requirements
-- Node.js 18 or newer (only needed for the local server)
-- npm
+## Run locally (Windows PowerShell)
 
-## Run locally
-Open PowerShell in this folder and run:
+1. Install Node.js 18 or newer.
+2. Open this project folder in VS Code.
+3. Open Terminal > New Terminal.
+4. Run:
 
 ```powershell
 npm install
 npm start
 ```
 
-Then open http://localhost:3000.
+5. Open http://localhost:3000
 
-You can also open `index.html` directly, but the local server is recommended because it enables the service worker/offline support.
+Stop the server with `Ctrl + C`.
+
+## Deploy on Render (recommended: Static Site)
+
+1. Push the contents of this folder to a GitHub repository (the files `index.html`, `styles.css`, `script.js`, `assets/`, and `manifest.webmanifest` must be in the repository root).
+2. In Render, choose **New + > Static Site** and connect that repository.
+3. Use these settings:
+   - Build Command: leave blank (or `npm install`)
+   - Publish Directory: `.`
+4. Click **Create Static Site**. Render will provide the public `onrender.com` URL after deployment finishes.
+
+Do not select a Node Web Service if you are following the Static Site steps.
+
+## Alternative: Render Web Service
+
+If you select **Web Service**, use:
+- Runtime: Node
+- Build Command: `npm install`
+- Start Command: `npm start`
+
+`server.js` listens on Render's assigned `PORT` and on `0.0.0.0`.
 
 ## Project files
-- `index.html` — page structure and company content
-- `styles.css` — responsive styling and animations
-- `script.js` — navigation, reveal effects, particles, scroll progress and offline registration
+
+- `index.html` — page structure
+- `styles.css` — responsive styling and animation
+- `script.js` — navigation, reveal effects, particles and interactions
+- `server.js` — simple Node static server for local/Web Service hosting
 - `sw.js` — offline cache
 - `manifest.webmanifest` — installable web app metadata
-- `assets/gt-logo.svg` — bundled GT logo
 
-Google Fonts is used when an internet connection is available; system fonts are used as fallback.
+## Notes
+
+- No React, Next.js, or build step is required.
+- Google Fonts needs an internet connection; system fonts are used as fallback.
+- Update the service-worker cache version when changing offline-cached assets.

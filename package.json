@@ -1,13 +1,13 @@
 {
   "name": "groovzy-signature-animated-website",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Groovzy Tech Private Limited corporate website",
   "scripts": {
-    "start": "serve -l 3000 .",
-    "dev": "serve -l 3000 ."
+    "start": "node server.js",
+    "dev": "node server.js"
   },
-  "devDependencies": {
-    "serve": "^14.2.4"
+  "engines": {
+    "node": ">=18"
   }
 }
