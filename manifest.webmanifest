@@ -1,0 +1,16 @@
+{
+  "name": "Groovzy Tech Private Limited",
+  "short_name": "Groovzy Tech",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#030711",
+  "theme_color": "#030711",
+  "icons": [
+    {
+      "src": "./assets/gt-logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
